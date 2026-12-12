@@ -172,9 +172,12 @@ def reset_message_tracker():
     return
 
 
-def day_counter():
-    """Returns whether it was already updated and the day counter (0 when it was already updated)
-    and increases the day count by one, as well as setting today as the last_updated"""
+def day_counter(update=True):
+    """Return whether today's meme was sent and the next day count.
+
+    With update=False, only read the state. Otherwise, increment the counter
+    and record today as last_updated. An already updated counter returns (True, 0).
+    """
     with open("variable/day_counter.json") as dc:
         counter_file = json.load(dc)
     today = datetime.datetime.now().date()
@@ -182,8 +185,9 @@ def day_counter():
         return True, 0
     counter_file["last_updated"] = str(today)
     counter_file["day_counter"] += 1
-    with open("variable/day_counter.json", "w") as dc:
-        json.dump(counter_file, dc)
+    if update:
+        with open("variable/day_counter.json", "w") as dc:
+            json.dump(counter_file, dc)
     return False, counter_file["day_counter"]
 
 

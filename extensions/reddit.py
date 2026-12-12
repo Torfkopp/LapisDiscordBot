@@ -1,7 +1,4 @@
-import random
-
-import interactions
-import requests
+import asyncio
 from interactions import (
     Extension,
     slash_command,
@@ -13,7 +10,6 @@ from interactions import (
 
 import util
 from core import log
-from extensions.embed import get_embed_link
 
 
 def setup(bot):
@@ -51,9 +47,9 @@ class Reddit(Extension):
     )
     async def reddit_function(self, ctx: SlashContext, subreddit):
         await ctx.defer()
-        link = get_reddit_link(subreddit)
+        link = await asyncio.to_thread(get_reddit_link, subreddit)
         if link is None:
-            await ctx.send(util.get_error_embed("api_down"))
+            await ctx.send(embed=util.get_error_embed("api_down"))
             return
         await ctx.send(link)
 
@@ -64,8 +60,21 @@ def get_reddit_link(subreddit):
     response = log.safe_request(url, log_message="Reddit")
     if response is None: return None
 
-    title = response["title"]
-    link = response["postLink"]
-    picture_link = response["preview"][-1]
+    if not isinstance(response, dict):
+        log.write(f"ERROR: Reddit API returned an invalid response for {subreddit}")
+        return None
+
+    title = response.get("title")
+    link = response.get("postLink")
+    previews = response.get("preview")
+    if (
+        not isinstance(title, str) or not title.strip()
+        or not isinstance(link, str) or not link.strip()
+        or not isinstance(previews, list) or not previews
+        or not isinstance(previews[-1], str) or not previews[-1].strip()
+    ):
+        log.write(f"ERROR: Reddit API returned incomplete meme data for {subreddit}")
+        return None
+    picture_link = previews[-1]
 
     return f"[`{title}`](<{link}>) | [Bild Link]({picture_link})"

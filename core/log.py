@@ -91,9 +91,10 @@ def safe_request(url, log_message=None, to_print=True, json_response=True, heade
     if log_message:
         write(f"API Call {log_message}: {url} {querystring}", to_print)
     try:
-        response = requests.get(url, headers=headers, params=querystring, data=payload)
+        response = requests.get(url, headers=headers, params=querystring, data=payload, timeout=10)
+        response.raise_for_status()
         if json_response: return response.json()
         return response
     except Exception as e:
-        write(f"ERROR: {e}")
+        write(f"ERROR requesting {url}: {e}")
         return None

@@ -60,13 +60,16 @@ async def day_dependent(bot):
 @log.safe_call
 async def daily_meme(bot):
     """Every day, send a meme until the bot is finished or dead"""
-    sent_already, day_count = util.day_counter()
-    if not sent_already:
-        message = (
-            f"Jeden Tag ein Meme senden bis ich fertig oder tot bin.\nTag {day_count}\n"
-            + reddit.get_reddit_link("LeagueOfMemes")
-        )
-        await bot.get_channel(util.COMEDY_CHANNEL_ID).send(message)
+    sent_already, day_count = util.day_counter(update=False)
+    if sent_already:
+        return
+    link = await asyncio.to_thread(reddit.get_reddit_link, "LeagueOfMemes")
+    if link is None:
+        log.write("Daily meme skipped: Reddit API unavailable; day counter unchanged")
+        return
+    message = f"Jeden Tag ein Meme senden bis ich fertig oder tot bin.\nTag {day_count}\n{link}"
+    await bot.get_channel(util.COMEDY_CHANNEL_ID).send(message)
+    util.day_counter()
 
 
 @log.safe_call
