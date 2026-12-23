@@ -4,7 +4,7 @@ from functools import partial
 
 from interactions import Task, IntervalTrigger, DateTrigger
 
-from core import log
+from core import holidays, log
 from extensions import lol_patchnotes, reddit
 from extensions import weather
 from extensions.formula1 import formula1
@@ -87,6 +87,7 @@ async def daily_messages(bot):
     
     now = datetime.datetime.now()
 
+    await holidays.send_holiday_messages(bot, now.date())
     await day_dependent(bot)
     await daily_meme(bot)
     await temperature(bot, now)

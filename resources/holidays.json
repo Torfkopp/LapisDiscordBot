@@ -1,0 +1,72 @@
+{
+  "enabled": true,
+  "channel_id": null,
+  "holidays": [
+    {
+      "id": "neujahr",
+      "date": "01.01",
+      "message": "Frohes neues Jahr! 🎉 Auf ein weiteres Jahr voller guter Memes und schöner gemeinsamer Abende!",
+      "gifs": [
+        "https://c.tenor.com/bdj8PLUyzuwAAAAd/tenor.gif"
+      ]
+    },
+    {
+      "id": "ostern",
+      "easter_offset": 0,
+      "message": "Frohe Ostern! 🐰 Mach Oli Kahn glücklich und findet die Eier!",
+      "gifs": [
+        "https://c.tenor.com/69AYCh3et9QAAAAd/tenor.gif",
+        "https://c.tenor.com/v37XhGboMTUAAAAC/tenor.gif"
+      ]
+    },
+    {
+      "id": "halloween",
+      "date": "31.10",
+      "message": "Happy Halloween! 🎃 Spooky Scary Skeletons send shivers down your spine!",
+      "gifs": [
+        "https://c.tenor.com/SmKGlfj3-b8AAAAd/tenor.gif",
+        "https://c.tenor.com/1EBdOA3aiYEAAAAd/tenor.gif",
+        "https://c.tenor.com/c8aYotGYC8QAAAAd/tenor.gif",
+        "https://c.tenor.com/SmKGlfj3-b8AAAAd/tenor.gif"
+      ]
+    },
+    {
+      "id": "heiligabend",
+      "date": "24.12",
+      "message": "Frohe Weihnachten! 🎄 Genießt Heiligabend, gutes Essen und eine entspannte Zeit mit euren Liebsten!",
+      "gifs": [
+        "https://c.tenor.com/QXZuzkv1EuYAAAAd/tenor.gif",
+        "https://c.tenor.com/jqtovZN6N10AAAAd/tenor.gif",
+        "https://c.tenor.com/2UpbeqyxczkAAAAd/tenor.gif",
+        "https://c.tenor.com/JV0IIJKEYjsAAAAd/tenor.gif"
+      ]
+    },
+    {
+      "id": "weihnachtstag1",
+      "date": "25.12",
+      "message": "Frohen 1. Weihnachtstag! 🎄 Habt Spaß mit eurem neuen Stuff",
+      "gifs": [
+        "https://c.tenor.com/ULPwyZHjXicAAAAd/tenor.gif"
+      ]
+    },
+    {
+      "id": "weihnachtstag2",
+      "date": "26.12",
+      "message": "Frohen 2. Weihnachtstag! 🎄 Auf den letzten Tag zuspachteln!",
+      "gifs": [
+        "https://c.tenor.com/QeDjOf9c70UAAAAC/tenor.gif",
+        "https://c.tenor.com/xjqdLI0MooQAAAAd/tenor.gif",
+        "https://c.tenor.com/uqk_A1CzquwAAAAd/tenor.gif"
+      ]
+    },
+    {
+      "id": "silvester",
+      "date": "31.12",
+      "message": "Guten Rutsch! 🥂 Kommt gut ins neue Jahr und lasst es euch heute Abend gut gehen!",
+      "gifs": [
+        "https://c.tenor.com/FvPPBYzU27UAAAAd/tenor.gif",
+        "https://c.tenor.com/ecQ8WyXHvVcAAAAd/tenor.gif"
+      ]
+    }
+  ]
+}
