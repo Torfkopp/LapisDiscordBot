@@ -57,7 +57,9 @@ async def send_holiday_messages(bot, today=None):
     for holiday in matches:
         try:
             holiday_id = holiday["id"]
-            message = f"{holiday['message']}\n{random.choice(holiday['gifs'])}"
+            gif_link = f"[!]({random.choice(holiday['gifs'])})"
+            before, separator, after = holiday["message"].rpartition("!")
+            message = f"{before}{gif_link}{after}" if separator else f"{after}{gif_link}"
             await bot.get_channel(channel_id).send(message)
             log.write(f"Holiday {holiday_id} for {today}: sent in channel {channel_id}")
         except Exception as error:
